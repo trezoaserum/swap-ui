@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { PublicKey } from "@solana/web3.js";
-import { TokenInfo } from "@solana/spl-token-registry";
+import { PublicKey } from "@trezoa/web3.js";
+import { TokenInfo } from "@trezoa/tpl-token-registry";
 import {
   makeStyles,
   Dialog,

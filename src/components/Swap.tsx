@@ -5,9 +5,9 @@ import {
   Transaction,
   SystemProgram,
   Signer,
-} from "@solana/web3.js";
-import { Token, TOKEN_PROGRAM_ID } from "@solana/spl-token";
-import { BN, Provider } from "@project-serum/anchor";
+} from "@trezoa/web3.js";
+import { Token, TOKEN_PROGRAM_ID } from "@trezoa/tpl-token";
+import { BN, Provider } from "@trezoa-serum/trezoaanchor";
 import {
   makeStyles,
   Card,
@@ -415,10 +415,10 @@ export function SwapButton() {
       });
     })();
 
-    // If swapping SOL, then insert a wrap/unwrap instruction.
+    // If swapping TRZ, then insert a wrap/unwrap instruction.
     if (isSol) {
       if (txs.length > 1) {
-        throw new Error("SOL must be swapped in a single transaction");
+        throw new Error("TRZ must be swapped in a single transaction");
       }
       const { tx: wrapTx, signers: wrapSigners } = await wrapSol(
         swapClient.program.provider,
@@ -473,7 +473,7 @@ async function wrapSol(
       programId: TOKEN_PROGRAM_ID,
     })
   );
-  // Transfer lamports. These will be converted to an SPL balance by the
+  // Transfer lamports. These will be converted to an TPL balance by the
   // token program.
   if (fromMint.equals(SOL_MINT)) {
     tx.add(

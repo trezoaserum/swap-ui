@@ -1,8 +1,8 @@
 import { useState, useMemo, useEffect } from "react";
-import { PublicKey } from "@solana/web3.js";
-import { MintInfo } from "@solana/spl-token";
-import { BN } from "@project-serum/anchor";
-import { OpenOrders } from "@project-serum/serum";
+import { PublicKey } from "@trezoa/web3.js";
+import { MintInfo } from "@trezoa/tpl-token";
+import { BN } from "@trezoa-serum/trezoaanchor";
+import { OpenOrders } from "@trezoa-serum/serum";
 import {
   makeStyles,
   Dialog,
@@ -188,7 +188,7 @@ function OpenOrdersRow({
       <TableCell component="th" scope="row">
         <Typography>
           <Link
-            href={`https://dex.projectserum.com/#/market/${market.toString()}`}
+            href={`https://dex.trezoaserum.com/#/market/${market.toString()}`}
             target="_blank"
             rel="noopener"
           >

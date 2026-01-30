@@ -7,7 +7,7 @@ import {
 } from "@material-ui/core";
 import { Info } from "@material-ui/icons";
 import PopupState, { bindTrigger, bindPopover } from "material-ui-popup-state";
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@trezoa/web3.js";
 import { useTokenMap } from "../context/TokenList";
 import { useSwapContext, useSwapFair } from "../context/Swap";
 import { useMint } from "../context/Token";
@@ -135,7 +135,7 @@ function InfoDetails() {
               }}
             >
               <Link
-                href={`https://explorer.solana.com/address/${address.mint.toString()}`}
+                href={`https://explorer.trezoa.com/address/${address.mint.toString()}`}
                 target="_blank"
                 rel="noopener"
               >
@@ -164,7 +164,7 @@ function MarketRoute({ market }: { market: PublicKey }) {
       }}
     >
       <Link
-        href={`https://dex.projectserum.com/#/market/${market.toString()}`}
+        href={`https://dex.trezoaserum.com/#/market/${market.toString()}`}
         target="_blank"
         rel="noopener"
       >

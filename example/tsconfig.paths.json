@@ -2,7 +2,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@project-serum/swap-ui": ["../src/"]
+      "@trezoa-serum/swap-ui": ["../src/"]
     }
   }
 }

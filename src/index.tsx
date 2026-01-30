@@ -1,8 +1,8 @@
 import { ReactElement } from "react";
-import { PublicKey } from "@solana/web3.js";
-import { TokenListContainer } from "@solana/spl-token-registry";
-import { Provider } from "@project-serum/anchor";
-import { Swap as SwapClient } from "@project-serum/swap";
+import { PublicKey } from "@trezoa/web3.js";
+import { TokenListContainer } from "@trezoa/tpl-token-registry";
+import { Provider } from "@trezoa-serum/trezoaanchor";
+import { Swap as SwapClient } from "@trezoa-serum/swap";
 import {
   createMuiTheme,
   ThemeOptions,
@@ -119,7 +119,7 @@ export type SwapProps = {
   tokenList: TokenListContainer;
 
   /**
-   * Wallet address to which referral fees are sent (i.e. a SOL address).
+   * Wallet address to which referral fees are sent (i.e. a TRZ address).
    * To receive referral fees, the wallet must *own* associated token
    * accounts for the token in which the referral is paid  (usually USDC
    * or USDT).

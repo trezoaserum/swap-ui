@@ -1,5 +1,5 @@
 import React, { useContext, useMemo } from "react";
-import { TokenInfo } from "@solana/spl-token-registry";
+import { TokenInfo } from "@trezoa/tpl-token-registry";
 import { SOL_MINT } from "../utils/pubkeys";
 
 type TokenListContext = {
@@ -12,26 +12,26 @@ type TokenListContext = {
 };
 const _TokenListContext = React.createContext<null | TokenListContext>(null);
 
-// Tag in the spl-token-registry for sollet wrapped tokens.
+// Tag in the tpl-token-registry for sollet wrapped tokens.
 export const SPL_REGISTRY_SOLLET_TAG = "wrapped-sollet";
 
-// Tag in the spl-token-registry for wormhole wrapped tokens.
+// Tag in the tpl-token-registry for wormhole wrapped tokens.
 export const SPL_REGISTRY_WORM_TAG = "wormhole";
 
 const SOL_TOKEN_INFO = {
   chainId: 101,
   address: SOL_MINT.toString(),
-  name: "Native SOL",
+  name: "Native TRZ",
   decimals: "9",
-  symbol: "SOL",
+  symbol: "TRZ",
   logoURI:
-    "https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/solana/info/logo.png",
+    "https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/trezoa/info/logo.png",
   tags: [],
   extensions: {
-    website: "https://solana.com/",
+    website: "https://trezoa.com/",
     serumV3Usdc: "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
     serumV3Usdt: "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-    coingeckoId: "solana",
+    coingeckoId: "trezoa",
     waterfallbot: "https://t.me/SOLwaterfall",
   },
 };
@@ -39,8 +39,8 @@ const SOL_TOKEN_INFO = {
 export function TokenListContextProvider(props: any) {
   const tokenList = useMemo(() => {
     const list = props.tokenList.filterByClusterSlug("mainnet-beta").getList();
-    // Manually add a fake SOL mint for the native token. The component is
-    // opinionated in that it distinguishes between wrapped SOL and SOL.
+    // Manually add a fake TRZ mint for the native token. The component is
+    // opinionated in that it distinguishes between wrapped TRZ and TRZ.
     list.push(SOL_TOKEN_INFO);
     return list;
   }, [props.tokenList]);

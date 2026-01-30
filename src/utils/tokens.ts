@@ -2,14 +2,14 @@
 //       from sollet.
 
 import * as BufferLayout from "buffer-layout";
-import { BN } from "@project-serum/anchor";
+import { BN } from "@trezoa-serum/trezoaanchor";
 import {
   TOKEN_PROGRAM_ID,
   ASSOCIATED_TOKEN_PROGRAM_ID,
   Token,
   AccountInfo as TokenAccount,
-} from "@solana/spl-token";
-import { Connection, PublicKey } from "@solana/web3.js";
+} from "@trezoa/tpl-token";
+import { Connection, PublicKey } from "@trezoa/web3.js";
 
 export async function getOwnedAssociatedTokenAccounts(
   connection: Connection,

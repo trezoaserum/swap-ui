@@ -2,9 +2,9 @@ import "@fontsource/roboto";
 import { useState, useEffect, useMemo } from "react";
 import { SnackbarProvider, useSnackbar } from "notistack";
 import { Button, Grid, makeStyles } from "@material-ui/core";
-import { Provider } from "@project-serum/anchor";
+import { Provider } from "@trezoa-serum/trezoaanchor";
 // @ts-ignore
-import Wallet from "@project-serum/sol-wallet-adapter";
+import Wallet from "@trezoa-serum/trz-wallet-adapter";
 import {
   Signer,
   ConfirmOptions,
@@ -12,12 +12,12 @@ import {
   Transaction,
   TransactionSignature,
   PublicKey,
-} from "@solana/web3.js";
+} from "@trezoa/web3.js";
 import {
   TokenListContainer,
   TokenListProvider,
-} from "@solana/spl-token-registry";
-import Swap from "@project-serum/swap-ui";
+} from "@trezoa/tpl-token-registry";
+import Swap from "@trezoa-serum/swap-ui";
 import "./App.css";
 
 // App illustrating the use of the Swap component.
@@ -51,7 +51,7 @@ function AppInner() {
       preflightCommitment: "recent",
       commitment: "recent",
     };
-    const network = "https://solana-api.projectserum.com";
+    const network = "https://trezoa-api.trezoaserum.com";
     const wallet = new Wallet("https://www.sollet.io", network);
     const connection = new Connection(network, opts.preflightCommitment);
     const provider = new NotifyingProvider(
@@ -72,9 +72,9 @@ function AppInner() {
                 component="a"
                 target="_blank"
                 rel="noopener"
-                href={`https://explorer.solana.com/tx/${tx}`}
+                href={`https://explorer.trezoa.com/tx/${tx}`}
               >
-                View on Solana Explorer
+                View on Trezoa Explorer
               </Button>
             ),
           });

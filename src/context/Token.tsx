@@ -1,14 +1,14 @@
 import React, { useContext, useState, useEffect } from "react";
 import * as assert from "assert";
 import { useAsync } from "react-async-hook";
-import { Provider, BN } from "@project-serum/anchor";
-import { PublicKey, Account } from "@solana/web3.js";
+import { Provider, BN } from "@trezoa-serum/trezoaanchor";
+import { PublicKey, Account } from "@trezoa/web3.js";
 import {
   MintInfo,
   AccountInfo as TokenAccount,
   Token,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "@trezoa/tpl-token";
 import {
   getOwnedAssociatedTokenAccounts,
   parseTokenAccountData,
@@ -31,7 +31,7 @@ export function TokenContextProvider(props: any) {
       setRefresh((r) => r + 1);
       return;
     }
-    // Fetch SPL tokens.
+    // Fetch TPL tokens.
     getOwnedAssociatedTokenAccounts(
       provider.connection,
       provider.wallet.publicKey
@@ -42,7 +42,7 @@ export function TokenContextProvider(props: any) {
         setRefresh((r) => r + 1);
       }
     });
-    // Fetch SOL balance.
+    // Fetch TRZ balance.
     provider.connection
       .getAccountInfo(provider.wallet.publicKey)
       .then((acc: { lamports: number }) => {
@@ -105,7 +105,7 @@ export function useOwnedTokenAccount(
   // Stream updates when the balance changes.
   useEffect(() => {
     let listener: number;
-    // SOL is special cased since it's not an SPL token.
+    // TRZ is special cased since it's not an TPL token.
     if (tokenAccount && isSol) {
       listener = provider.connection.onAccountChange(
         provider.wallet.publicKey,
@@ -123,7 +123,7 @@ export function useOwnedTokenAccount(
         }
       );
     }
-    // SPL tokens.
+    // TPL tokens.
     else if (tokenAccount) {
       listener = provider.connection.onAccountChange(
         tokenAccount.publicKey,

@@ -1,5 +1,5 @@
 import { useAsync, UseAsyncReturn } from "react-async-hook";
-import { Connection, PublicKey } from "@solana/web3.js";
+import { Connection, PublicKey } from "@trezoa/web3.js";
 
 // Token info tracked by the sollet bridge.
 type SolletInfo = {
@@ -23,7 +23,7 @@ export async function fetchSolletInfo(mint: PublicKey): Promise<SolletInfo> {
     return info;
   }
 
-  const infoRaw = await swapApiRequest("GET", `coins/sol/${mint.toString()}`);
+  const infoRaw = await swapApiRequest("GET", `coins/trz/${mint.toString()}`);
   info = { ...infoRaw, splMint: new PublicKey(infoRaw.splMint) };
   _SOLLET_INFO_CACHE.set(mint.toString(), info!);
 

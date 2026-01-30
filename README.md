@@ -1,33 +1,33 @@
-# `@project-serum/swap-ui`
+# `@trezoa-serum/swap-ui`
 
-[![Build Status](https://travis-ci.com/project-serum/swap-ui.svg?branch=master)](https://travis-ci.com/project-serum/swap-ui)
-[![npm](https://img.shields.io/npm/v/@project-serum/swap-ui.svg)](https://www.npmjs.com/package/@project-serum/swap-ui)
+[![Build Status](https://travis-ci.com/trezoa-serum/swap-ui.svg?branch=master)](https://travis-ci.com/trezoa-serum/swap-ui)
+[![npm](https://img.shields.io/npm/v/@trezoa-serum/swap-ui.svg)](https://www.npmjs.com/package/@trezoa-serum/swap-ui)
 
-A reusable React component for swapping on the Serum DEX. The Solana program can be
-found [here](https://github.com/project-serum/swap).
+A reusable React component for swapping on the Serum DEX. The Trezoa program can be
+found [here](https://github.com/trezoa-serum/swap).
 
 ## Usage
 
 #### Install
 
-First install the required peer dependencies into your React project.
+First install the required peer dependencies into your React trezoa.
 
 ```
-yarn add @material-ui/core @material-ui/icons @material-ui/lab @project-serum/anchor @solana/spl-token-registry @solana/web3.js material-ui-popup-state react-async-hook
+yarn add @material-ui/core @material-ui/icons @material-ui/lab @trezoa-serum/trezoaanchor @trezoa/tpl-token-registry @trezoa/web3.js material-ui-popup-state react-async-hook
 ```
 
 Then install the package.
 
 ```
-yarn add @project-serum/swap-ui
+yarn add @trezoa-serum/swap-ui
 ```
 
 #### Add the Swap Component
 
 To embed the `Swap` component into your application,
-one can minimally provide an [Anchor](https://github.com/project-serum/anchor)
-[Provider](https://project-serum.github.io/anchor/ts/classes/provider.html)
-and [TokenListContainer](https://github.com/solana-labs/token-list).
+one can minimally provide an [Anchor](https://github.com/trezoa-serum/trezoaanchor)
+[Provider](https://trezoa-serum.github.io/trezoaanchor/ts/classes/provider.html)
+and [TokenListContainer](https://github.com/trezoa-team/token-list).
 For example,
 
  ```javascript
@@ -40,7 +40,7 @@ its data is handled internally by the component.
 #### Referral Fees
 
 To earn referral fees, one can also pass in a `referral` property,
-which is the `PublicKey` of the Solana wallet that *owns* the associated
+which is the `PublicKey` of the Trezoa wallet that *owns* the associated
 token accounts in which referral fees are paid (i.e., USDC and USDT).
 
 ## Developing

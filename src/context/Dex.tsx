@@ -1,16 +1,16 @@
 import React, { useContext, useState, useEffect } from "react";
 import * as assert from "assert";
 import { useAsync } from "react-async-hook";
-import { TokenInfo } from "@solana/spl-token-registry";
-import { MintLayout } from "@solana/spl-token";
-import { Connection, PublicKey } from "@solana/web3.js";
-import * as anchor from "@project-serum/anchor";
-import { Swap as SwapClient } from "@project-serum/swap";
+import { TokenInfo } from "@trezoa/tpl-token-registry";
+import { MintLayout } from "@trezoa/tpl-token";
+import { Connection, PublicKey } from "@trezoa/web3.js";
+import * as trezoaanchor from "@trezoa-serum/trezoaanchor";
+import { Swap as SwapClient } from "@trezoa-serum/swap";
 import {
   Market,
   OpenOrders,
   Orderbook as OrderbookSide,
-} from "@project-serum/serum";
+} from "@trezoa-serum/serum";
 import {
   DEX_PID,
   USDC_MINT,
@@ -89,7 +89,7 @@ export function DexContextProvider(props: any) {
           "Too many markets. Please file an issue to update this"
         );
       }
-      const multipleMarkets = await anchor.utils.rpc.getMultipleAccounts(
+      const multipleMarkets = await trezoaanchor.utils.rpc.getMultipleAccounts(
         swapClient.program.provider.connection,
         Array.from(markets.values()).map((m) => new PublicKey(m))
       );
@@ -126,7 +126,7 @@ export function DexContextProvider(props: any) {
         throw new Error("Too many mints. Please file an issue to update this");
       }
 
-      const mints = await anchor.utils.rpc.getMultipleAccounts(
+      const mints = await trezoaanchor.utils.rpc.getMultipleAccounts(
         swapClient.program.provider.connection,
         mintPubkeys
       );

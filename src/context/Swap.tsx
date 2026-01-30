@@ -1,13 +1,13 @@
 import * as assert from "assert";
 import React, { useContext, useState, useEffect } from "react";
 import { useAsync } from "react-async-hook";
-import { PublicKey } from "@solana/web3.js";
+import { PublicKey } from "@trezoa/web3.js";
 import {
   Token,
   ASSOCIATED_TOKEN_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
-import { Market } from "@project-serum/serum";
+} from "@trezoa/tpl-token";
+import { Market } from "@trezoa-serum/serum";
 import { SRM_MINT, USDC_MINT, USDT_MINT } from "../utils/pubkeys";
 import {
   useFairRoute,
